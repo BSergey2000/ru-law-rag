@@ -1,0 +1,4 @@
+* text=auto eol=lf
+# тексты законов хранятся байт в байт, как скачаны с pravo.gov.ru (windows-1251)
+data/raw/*.html binary
+*.png binary

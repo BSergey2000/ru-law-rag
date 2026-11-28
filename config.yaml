@@ -1,0 +1,40 @@
+# Все настраиваемые параметры пайплайна. Секреты и адреса — в .env.
+
+data:
+  raw_dir: data/raw
+
+chunking:
+  max_chars: 2000          # статья длиннее лимита режется на части
+
+embeddings:
+  model: BAAI/bge-m3
+  device: auto             # auto | cuda | cpu
+  batch_size: 8
+  fp16: true               # половинная точность на GPU (экономит видеопамять)
+
+retrieval:
+  mode: hybrid             # vector | fulltext | hybrid
+  k: 5                     # сколько чанков уходит в ответ
+  candidates: 30           # сколько берём из каждого поиска до слияния
+  rrf_k: 60                # константа Reciprocal Rank Fusion
+  fts_language: russian    # конфигурация полнотекстового поиска Postgres
+  log_path: logs/retrieval.jsonl
+  decompose:               # разбиение составного вопроса на подзапросы (один вызов LLM на вопрос)
+    enabled: true
+    max_queries: 3
+    max_chunks: 8          # сколько чанков уходит в ответ, если подзапросов несколько
+
+reranker:
+  enabled: true            # по итогам оценки hybrid+rerank — лучшая конфигурация
+  model: BAAI/bge-reranker-v2-m3
+  device: auto
+  top_n: 20                # сколько кандидатов переоценивает реранкер
+
+generation:
+  temperature: 0.0
+  max_tokens: 4096         # с запасом: у рассуждающих моделей сюда входят токены рассуждений
+
+evaluation:
+  dataset_path: data/eval/questions.jsonl
+  dataset_name: lawrag-retrieval
+  k_values: [1, 3, 5]

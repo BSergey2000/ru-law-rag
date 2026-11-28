@@ -1,0 +1,20 @@
+# секреты
+.env
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+dist/
+
+# логи запросов
+logs/
+
+# IDE
+.vscode/
+.idea/
+
+# подробные выгрузки оценки (по каждому вопросу); в репозитории хранятся только отчёты .md
+reports/**/*.json
